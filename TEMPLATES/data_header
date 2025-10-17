@@ -1,0 +1,9 @@
+Channels	1
+Samples	{samples_count}
+Date	{date}
+Time	{time}
+Y_Unit_Label	Volts
+X_Dimension	Time
+X0	{x0}
+Delta_X	{delta_x0}
+***End_of_Header***

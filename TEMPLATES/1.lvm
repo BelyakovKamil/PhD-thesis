@@ -1,0 +1,29 @@
+LabVIEW Measurement	
+Writer_Version	2
+Reader_Version	2
+Separator	Tab
+Decimal_Separator	.
+Multi_Headings	Yes
+X_Columns	No
+Time_Pref	Absolute
+Operator	Admin
+Date	2024/10/04
+Time	14:17:23.9090840499429300945
+***End_of_Header***	
+	
+Channels	1	
+Samples	6
+Date	2024/10/04	
+Time	14:17:23.9090840499429300945
+Y_Unit_Label	Volts	
+X_Dimension	Time	
+X0	0.0000000000000000E+0
+Delta_X	1.000000E-5
+***End_of_Header***		
+X_Value	TASK	Comment
+	0.000523
+	-0.001777
+	0.001016
+	-0.002435
+	0.000687
+	2.997686E-5
