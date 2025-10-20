@@ -20,11 +20,11 @@ px = 1/plt.rcParams['figure.dpi']  # pixel in inches
 STR_AVG = "#AVG.lvm"
 STR_SUM = "#SUM.lvm"
 
-def fourier_transform(x, y):
+def fourier_transform(x):
     N = len(x)  # количество точек в графике
     # rfft - делает преобразование Фурье только в действиетльной части (график у
     # нас действительные значения, без мнимых частей)
-    res = sp.fft.rfft(avg_data)
+    res = sp.fft.rfft(x)
     freq = sp.fft.rfftfreq(N, 1 / N)
     # Нормализация спектра
     res = 1 / N * np.abs(res)
@@ -137,6 +137,7 @@ file_name_parts[0] = "2-1"
 
 # По всем точкам каждой пластины
 for plate_num in range(1,7):
+    break
     for point_num in range(1,5):
         pass
         # print(f'{plate_num}-{point_num}')
@@ -144,6 +145,7 @@ for plate_num in range(1,7):
 # Цвета
 colors = ['b', 'g', 'r', 'c', 'm', 'y']
 
+# Строим основную фигуру
 main_figure = plt.figure(layout='constrained', figsize=(1920 * px, 1080 * px))
 subfigures = main_figure.subfigures(1, 2, wspace=0.07)
 
@@ -159,19 +161,35 @@ for point_num in range(4):
     point_num_txt = point_num + 1
     save_file_name = f"Измерения в точке {point_num_txt}"
     subfigures[0].suptitle(save_file_name)
+    subfigures[1].suptitle( f"Спектры в точке {point_num_txt}")
     # fig_time.suptitle(save_file_name)
     i, j = 0, 0
     for plate_num in range(6):
         plate_num_txt = plate_num + 1
+        # Сделали текстом номер текущей пластины и точки
         file_name_parts[0] = f'{plate_num_txt}-{point_num_txt}'
+        # Собрали нужное имя файла
         file_name = "#".join(file_name_parts)
+
+
         path_avg = directories.path_averaged_calculations / file_name
         avg_data = lvm.read_lvm(path_avg).data
+        res_data, freq_data = fourier_transform(avg_data)
 
         axis_time[i, j].plot(X_TIME, avg_data, color=colors[plate_num], label=file_name_parts[0])
         axis_time[i, j].grid(linewidth=0.5)
         axis_time[i, j].legend()
-        axis_time[i, j].set_title(f"Усредненный график {plate_num_txt}-{point_num_txt}")
+        axis_time[i, j].set_title(f"Усредненный график {plate_num_txt}"
+                                  f"-{point_num_txt}")
+
+        axis_freq[i, j].plot(freq_data, res_data, color=colors[plate_num],
+                             label=file_name_parts[0])
+        axis_freq[i, j].grid(linewidth=0.5)
+        axis_freq[i, j].legend()
+        axis_freq[i, j].set_title(f"Спектр усредненного графика"
+                                  f" {plate_num_txt}"
+                                  f"-{point_num_txt}")
+
         j += 1
         if j == 2:
             i, j = i+1, 0
@@ -180,11 +198,24 @@ for point_num in range(4):
                         top=0.955, bottom=0.045,
                         wspace=0.09, hspace=0.348)
 
+    save_file_name = f"{save_file_name}#AVG#FreqTime"
+    path_save_plot = directories.path_time_freq_graphs / save_file_name
+    main_figure.savefig(fname=path_save_plot, bbox_inches="tight")
+    # plt.savefig(fname=path_save_plot, dpi=fig_time.dpi, bbox_inches="tight")
+
+    extent = subfigures[0].get_window_extent().transformed(
+        main_figure.dpi_scale_trans.inverted())
     save_file_name = f"{save_file_name}#AVG#Time"
     path_save_plot = directories.path_time_graphs / save_file_name
+    main_figure.savefig(fname=path_save_plot, dpi=subfigures[0].dpi,
+                        bbox_inches=extent)
 
-    plt.savefig(fname=path_save_plot, dpi=subfigures[0].dpi, bbox_inches="tight")
-    # plt.savefig(fname=path_save_plot, dpi=fig_time.dpi, bbox_inches="tight")
+    extent = subfigures[1].get_window_extent().transformed(
+        main_figure.dpi_scale_trans.inverted())
+    save_file_name = f"{save_file_name}#AVG#Freq"
+    path_save_plot = directories.path_freq_graphs / save_file_name
+    main_figure.savefig(fname=path_save_plot, dpi=subfigures[1].dpi,
+                        bbox_inches=extent)
 
     plt.show()
 
