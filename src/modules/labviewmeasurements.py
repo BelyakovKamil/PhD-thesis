@@ -1,9 +1,11 @@
-import datetime
-from pathlib import Path
+# import datetime
+# from pathlib import Path
+#
+# import matplotlib.pyplot as plt
+# import numpy as np
 
-import matplotlib.pyplot as plt
-import numpy as np
-
+from src.modules._imports_ import *
+from src.modules import _get_paths_ as directories
 '''
 Модуль LVM.
 
@@ -48,16 +50,17 @@ class LVM:
         self.__delta_x0 = delta_x0
         self.__data = data
 
-        with open(r'TEMPLATES/info_header', 'r', encoding='UTF-8') as file:
+        with open(directories.path_infoHeader_templ, 'r', encoding='UTF-8') as file:
             self.__info_header = file.read().format(date=__date, time=__time)
 
-        with open(r'TEMPLATES/data_header', 'r', encoding='UTF-8') as file:
+        with open(directories.path_dataHeader_templ, 'r', encoding='UTF-8') \
+                as file:
             self.__data_header = file.read() \
                 .format(date=__date, time=__time,
                         samples_count=self.__samples_count, \
                         x0=self.__x0, delta_x0=self.__delta_x0)
 
-        with open(r'TEMPLATES/samples_header', 'r', encoding='UTF-8') as \
+        with open(directories.path_sampleHeader_templ, 'r', encoding='UTF-8') as \
                 file:
             self.__samples_header = file.read().format()
 
